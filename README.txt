@@ -1,64 +1,67 @@
-# 🏥 Multi-Modal Healthcare AI: Pneumonia Detection
+🏥 Multi-Modal Healthcare AI: Pneumonia Detection
+📌 Project Overview
 
-## 📌 Project Overview
+This project is an end-to-end Multi-Modal Deep Learning system that detects Pneumonia by combining:
 
-This project is an **end-to-end Multi-Modal Deep Learning system** that detects **Pneumonia** by combining:
+🫁 Chest X-ray images (CNN-based feature extraction)
 
-* 🫁 **Chest X-ray images** (CNN-based feature extraction)
-* 📊 **Patient clinical/tabular data** (age, vitals, symptoms, etc.)
+📊 Patient clinical/tabular data (age, vitals, symptoms, etc.)
 
-The model fuses both modalities to make a **single, robust medical prediction**, closely mimicking real-world clinical decision-making.
+The model fuses both modalities to make a single, robust medical prediction, closely mimicking real-world clinical decision-making.
 
----
+🚀 Key Highlights
 
-## 🚀 Key Highlights
+✅ Multi-modal learning (Image + Tabular data)
 
-* ✅ Multi-modal learning (Image + Tabular data)
-* ✅ Pretrained **ResNet50** for medical image feature extraction
-* ✅ TensorFlow / Keras Functional API
-* ✅ Binary classification (Normal vs Pneumonia)
-* ✅ High validation accuracy (~95%)
-* ✅ End-to-end pipeline: training → evaluation → prediction
+✅ Pretrained ResNet50 for medical image feature extraction
 
----
+✅ TensorFlow / Keras Functional API
 
-## 🧠 Model Architecture
+✅ Binary classification (Normal vs Pneumonia)
 
-### 🔹 Image Branch
+✅ High validation accuracy (~95%)
 
-* Input: Chest X-ray images (224 × 224 × 3)
-* Backbone: **ResNet50 (pretrained on ImageNet)**
-* Feature extraction using Global Average Pooling
+✅ End-to-end pipeline: training → evaluation → prediction
 
-### 🔹 Tabular Branch
+🧠 Model Architecture
+🔹 Image Branch
 
-* Input: 4 numerical clinical features
-* Dense layer for feature embedding
+Input: Chest X-ray images (224 × 224 × 3)
 
-### 🔹 Fusion Layer
+Backbone: ResNet50 (pretrained on ImageNet)
 
-* Concatenation of image + tabular features
-* Fully connected layers
-* Sigmoid output for binary classification
+Feature extraction using Global Average Pooling
 
----
+🔹 Tabular Branch
 
-## 📂 Project Structure
+Input: 4 numerical clinical features
 
-```
+Dense layer for feature embedding
+
+🔹 Fusion Layer
+
+Concatenation of image + tabular features
+
+Fully connected layers
+
+Sigmoid output for binary classification
+
+📂 Project Structure
+
 multi_modal_healthcare/
 │
 ├── data/
-│   ├── images/
-│   │   ├── normal/
-│   │   └── pneumonia/
-│   └── tabular_data.csv
+│ ├── images/
+│ │ ├── normal/
+│ │ └── pneumonia/
+│ └── tabular_data.csv
 │
-├── train.py              # Model training script
-├── predict.py            # Single prediction script
-├── requirements.txt      # Dependencies
-├── README.md             # Project documentation
-└── multimodal_pneumonia_model.h5  # Trained model (optional)
+├── train.py # Model training script
+├── predict.py # Single prediction script
+├── requirements.txt # Dependencies
+├── README.md # Project documentation
+└── multimodal_pneumonia_model.h5 # Trained model (optional)
+
 ```
 
 ---
