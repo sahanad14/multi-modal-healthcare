@@ -1,23 +1,24 @@
-# 🫁 Multi-Modal Healthcare AI: Pneumonia Detection
+# 🏥 Multi-Modal Healthcare AI: Pneumonia Detection
 
 ## 📌 Project Overview
 
-This project implements a **Multi-Modal Deep Learning system** to detect **Pneumonia** by combining:
+This project is an **end-to-end Multi-Modal Deep Learning system** that detects **Pneumonia** by combining:
 
-* **Chest X-ray images** (image modality)
-* **Patient clinical data** (tabular modality: age, sex, blood pressure, cholesterol)
+* 🫁 **Chest X-ray images** (CNN-based feature extraction)
+* 📊 **Patient clinical/tabular data** (age, vitals, symptoms, etc.)
 
-By fusing visual features from medical images with structured patient data, the model achieves **higher diagnostic accuracy** compared to single‑modality approaches.
+The model fuses both modalities to make a **single, robust medical prediction**, closely mimicking real-world clinical decision-making.
 
 ---
 
-## 🎯 Objective
+## 🚀 Key Highlights
 
-To build an end‑to‑end AI system that:
-
-* Learns visual patterns from chest X‑ray images using CNNs
-* Learns patient health patterns from tabular data
-* Combines both modalities for robust pneumonia prediction
+* ✅ Multi-modal learning (Image + Tabular data)
+* ✅ Pretrained **ResNet50** for medical image feature extraction
+* ✅ TensorFlow / Keras Functional API
+* ✅ Binary classification (Normal vs Pneumonia)
+* ✅ High validation accuracy (~95%)
+* ✅ End-to-end pipeline: training → evaluation → prediction
 
 ---
 
@@ -25,25 +26,24 @@ To build an end‑to‑end AI system that:
 
 ### 🔹 Image Branch
 
-* Pretrained **ResNet50** (ImageNet weights)
-* Feature extraction using **Global Average Pooling**
-* Frozen base model for transfer learning
+* Input: Chest X-ray images (224 × 224 × 3)
+* Backbone: **ResNet50 (pretrained on ImageNet)**
+* Feature extraction using Global Average Pooling
 
 ### 🔹 Tabular Branch
 
-* Input features: `age`, `sex`, `bp`, `cholesterol`
-* Standardized using **StandardScaler**
-* Dense neural network layer (ReLU)
+* Input: 4 numerical clinical features
+* Dense layer for feature embedding
 
 ### 🔹 Fusion Layer
 
-* Concatenation of image and tabular features
-* Fully connected layers for final classification
-* Sigmoid output for binary prediction (Normal / Pneumonia)
+* Concatenation of image + tabular features
+* Fully connected layers
+* Sigmoid output for binary classification
 
 ---
 
-## 🗂️ Project Structure
+## 📂 Project Structure
 
 ```
 multi_modal_healthcare/
@@ -52,51 +52,18 @@ multi_modal_healthcare/
 │   ├── images/
 │   │   ├── normal/
 │   │   └── pneumonia/
-│   └── patient_data.csv
+│   └── tabular_data.csv
 │
-├── train.py
-├── create_csv.py
-├── multimodal_pneumonia_model.keras
-├── requirements.txt
-└── README.md
+├── train.py              # Model training script
+├── predict.py            # Single prediction script
+├── requirements.txt      # Dependencies
+├── README.md             # Project documentation
+└── multimodal_pneumonia_model.h5  # Trained model (optional)
 ```
 
 ---
 
-## ⚙️ Tech Stack
-
-* **Python 3.9+**
-* **TensorFlow / Keras** – Deep Learning
-* **OpenCV** – Image processing
-* **Pandas & NumPy** – Data handling
-* **Scikit‑learn** – Scaling & splitting
-* **Matplotlib** – Training visualization
-
----
-
-## 📊 Dataset Details
-
-### 🔸 Image Data
-
-* Chest X‑ray images
-* Two classes:
-
-  * `normal`
-  * `pneumonia`
-
-### 🔸 Tabular Data (`patient_data.csv`)
-
-| Feature     | Description       |
-| ----------- | ----------------- |
-| age         | Patient age       |
-| sex         | Gender (0 / 1)    |
-| bp          | Blood pressure    |
-| cholesterol | Cholesterol level |
-| disease     | Target label      |
-
----
-
-## 🚀 How to Run the Project
+## ⚙️ Installation & Setup
 
 ### 1️⃣ Create Conda Environment
 
@@ -111,55 +78,82 @@ conda activate multi_modal
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Train the Model
+---
+
+## 🏋️ Model Training
+
+Run the training script:
 
 ```bash
 python train.py
 ```
 
+During training, you will see:
+
+* Dataset shapes
+* Model summary
+* Epoch-wise accuracy and loss
+
 ---
 
-## ✅ Output
+## 🔍 Prediction Example
 
-* Training & validation accuracy ~**95%**
-* Saved trained model:
+```bash
+python predict.py
+```
 
-  ```
-  multimodal_pneumonia_model.keras
-  ```
-* Sample prediction output:
+### Sample Output:
 
 ```
-Prediction probability: 0.99
+Prediction probability: 0.9976889
 🫁 Pneumonia detected
 ```
 
 ---
 
-## 📈 Results
+## 📊 Results
 
-* Successfully combines multi‑source medical data
-* Improves robustness over image‑only models
-* Demonstrates real‑world healthcare AI application
-
----
-
-## 🧪 Future Enhancements
-
-* Deploy using **Streamlit / Flask**
-* Add explainability (Grad‑CAM)
-* Fine‑tune ResNet layers
-* Extend to multi‑disease classification
+* **Validation Accuracy:** ~95%
+* **Loss:** Low and stable
+* Demonstrates strong performance using multi-modal fusion
 
 ---
 
-## 🧑‍💻 Author
+## ⚠️ Note on Model File
 
-**Sahana**
-Data Science & AI Enthusiast
+The trained model file (`.h5`) is large (>50MB). In real-world projects, it is recommended to:
+
+* Use **Git LFS**, or
+* Exclude model files using `.gitignore`
 
 ---
 
-## ⭐ If you like this project
+## 💡 Real-World Applications
 
-Give it a ⭐ on GitHub and feel free to fork or extend it!
+* AI-assisted radiology systems
+* Clinical decision support tools
+* Healthcare diagnostics platforms
+* Medical AI research and education
+
+---
+
+## 🧪 Tech Stack
+
+* Python
+* TensorFlow / Keras
+* NumPy, Pandas
+* OpenCV / PIL
+* Scikit-learn
+
+---
+
+## 👩‍💻 Author
+
+**Sahana D**
+Aspiring Data Scientist | Machine Learning & AI Enthusiast
+
+🔗 GitHub: [https://github.com/sahanad14](https://github.com/sahanad14)
+
+---
+
+⭐ If you like this project, don’t forget to star the repository!
